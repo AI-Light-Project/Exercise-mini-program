@@ -124,6 +124,10 @@ Page({
     this.beginTraining(selected[0])
   },
 
+  goPlanGenerator() {
+    wx.navigateTo({ url: '/pages/plan-generator/plan-generator' })
+  },
+
   startTraining() {
     const queue = this.data.queue
     if (queue.length === 0) return

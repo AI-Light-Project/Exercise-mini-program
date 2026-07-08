@@ -1,0 +1,127 @@
+/* plan-generator.wxss - 计划配置页 - 暗色主题 */
+
+.page {
+  --bg: #0f0f1a;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --accent: #00d4aa;
+  --accent-secondary: #a29bfe;
+  --text: #e0e0e0;
+  --text-muted: #8888aa;
+
+  padding: 20px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* 页面标题 */
+.page-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--text);
+  margin-bottom: 24px;
+}
+
+/* 配置区块 */
+.section {
+  margin-bottom: 24px;
+}
+
+.section-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+/* 标签芯片 */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.chip {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  line-height: 1.2;
+  text-align: center;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  transition: all 0.2s ease;
+}
+
+.chip-default {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.chip-active {
+  background: rgba(0, 212, 170, 0.15);
+  color: var(--accent);
+  border: 1px solid rgba(0, 212, 170, 0.3);
+}
+
+.chip:active {
+  opacity: 0.85;
+  transform: scale(0.97);
+}
+
+/* 摘要卡片 */
+.summary-card {
+  background: rgba(0, 212, 170, 0.1);
+  border: 1px solid rgba(0, 212, 170, 0.2);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.summary-row + .summary-row {
+  margin-top: 10px;
+}
+
+.summary-label {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.summary-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* 主按钮 */
+.btn-generate {
+  width: 100%;
+  height: 44px;
+  line-height: 44px;
+  padding: 0;
+  box-sizing: border-box;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0, 212, 170, 0.25);
+}
+
+.btn-generate::after {
+  border: none;
+}
+
+.btn-generate:active {
+  opacity: 0.85;
+  transform: scale(0.98);
+}

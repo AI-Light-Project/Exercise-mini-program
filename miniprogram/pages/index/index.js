@@ -125,5 +125,9 @@ Page({
 
   startBodyweightWorkout() {
     wx.navigateTo({ url: '/pages/workout/workout?mode=bodyweight' })
+  },
+
+  goPlanGenerator() {
+    wx.navigateTo({ url: '/pages/plan-generator/plan-generator' })
   }
 })

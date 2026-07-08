@@ -49,6 +49,11 @@
     <text>{{lang === 'zh' ? '快速开始' : 'Quick Start'}}</text>
   </view>
   <view class="quick-actions">
+    <view class="quick-btn card card-hover" bindtap="goPlanGenerator" style="border: 1px solid rgba(0,212,170,0.3); background: rgba(0,212,170,0.08);">
+      <view class="quick-icon">📋</view>
+      <view class="quick-name" style="color: #00d4aa">{{lang === 'zh' ? '生成训练计划' : 'Generate Plan'}}</view>
+      <view class="quick-desc">{{lang === 'zh' ? '3秒定制你的专属训练' : 'Custom workout in 3 taps'}}</view>
+    </view>
     <view class="quick-btn card card-hover" bindtap="startRandomWorkout">
       <view class="quick-icon">🎲</view>
       <view class="quick-name">{{lang === 'zh' ? '随机训练' : 'Random Workout'}}</view>

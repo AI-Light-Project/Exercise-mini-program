@@ -1,0 +1,62 @@
+<!-- pages/plan-generator/plan-generator.wxml -->
+<view class="page">
+  <!-- 页面标题 -->
+  <view class="page-title">定制你的训练</view>
+
+  <!-- 训练目标 -->
+  <view class="section">
+    <view class="section-label">训练目标</view>
+    <view class="chips">
+      <view
+        wx:for="{{goals}}"
+        wx:key="key"
+        class="chip {{goal === item.key ? 'chip-active' : 'chip-default'}}"
+        data-key="{{item.key}}"
+        bindtap="selectGoal"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <!-- 可用时长 -->
+  <view class="section">
+    <view class="section-label">可用时长</view>
+    <view class="chips">
+      <view
+        wx:for="{{durations}}"
+        wx:key="key"
+        class="chip {{duration === item.key ? 'chip-active' : 'chip-default'}}"
+        data-key="{{item.key}}"
+        bindtap="selectDuration"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <!-- 器材条件 -->
+  <view class="section">
+    <view class="section-label">器材条件</view>
+    <view class="chips">
+      <view
+        wx:for="{{equipments}}"
+        wx:key="key"
+        class="chip {{equipment === item.key ? 'chip-active' : 'chip-default'}}"
+        data-key="{{item.key}}"
+        bindtap="selectEquipment"
+      >{{item.label}}</view>
+    </view>
+  </view>
+
+  <!-- 摘要卡片 -->
+  <view class="summary-card">
+    <view class="summary-row">
+      <view class="summary-label">预计动作</view>
+      <view class="summary-value">{{exerciseCount}} 个</view>
+    </view>
+    <view class="summary-row">
+      <view class="summary-label">预计时长</view>
+      <view class="summary-value">{{durationText}}</view>
+    </view>
+  </view>
+
+  <!-- 生成按钮 -->
+  <button class="btn-generate" bindtap="generate">生成计划</button>
+</view>

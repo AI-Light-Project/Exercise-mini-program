@@ -4,7 +4,8 @@ const STORAGE_KEYS = {
   FAVORITES: 'favorites',
   WORKOUT_HISTORY: 'workoutHistory',
   WORKOUT_QUEUE: 'workoutQueue',
-  LANG: 'lang'
+  LANG: 'lang',
+  PLAN_HISTORY: 'planHistory'
 }
 
 /**
@@ -224,6 +225,38 @@ function clearAllData() {
   }
 }
 
+/**
+ * 保存计划到历史记录
+ */
+function savePlanHistory(plan) {
+  try {
+    var history = getPlanHistory()
+    history.unshift({
+      id: plan.id,
+      createdAt: plan.createdAt,
+      config: plan.config,
+      exerciseCount: plan.warmup.length + plan.main.length + plan.cooldown.length,
+      estimatedDuration: plan.estimatedDuration
+    })
+    if (history.length > 50) history = history.slice(0, 50)
+    wx.setStorageSync(STORAGE_KEYS.PLAN_HISTORY, history)
+    return true
+  } catch (e) {
+    return false
+  }
+}
+
+/**
+ * 获取计划历史
+ */
+function getPlanHistory() {
+  try {
+    return wx.getStorageSync(STORAGE_KEYS.PLAN_HISTORY) || []
+  } catch (e) {
+    return []
+  }
+}
+
 module.exports = {
   getFavorites,
   toggleFavorite,
@@ -235,5 +268,7 @@ module.exports = {
   setWorkoutQueue,
   addToWorkoutQueue,
   removeFromWorkoutQueue,
-  clearAllData
+  clearAllData,
+  savePlanHistory,
+  getPlanHistory
 }

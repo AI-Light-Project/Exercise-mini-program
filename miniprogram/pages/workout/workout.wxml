@@ -37,6 +37,10 @@
       <text>{{lang === 'zh' ? '快速训练' : 'Quick Workout'}}</text>
     </view>
     <view class="quick-row">
+      <view class="quick-item card card-hover" bindtap="goPlanGenerator" style="border: 1px solid rgba(0,212,170,0.3); background: rgba(0,212,170,0.08);">
+        <text class="quick-item-icon">📋</text>
+        <text class="quick-item-text" style="color: #00d4aa">{{lang === 'zh' ? '生成计划' : 'Plan'}}</text>
+      </view>
       <view class="quick-item card card-hover" bindtap="startRandomMode">
         <text class="quick-item-icon">🎲</text>
         <text class="quick-item-text">{{lang === 'zh' ? '随机训练' : 'Random'}}</text>

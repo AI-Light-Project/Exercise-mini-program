@@ -1,0 +1,76 @@
+<!--pages/plan-preview/plan-preview.wxml-->
+<view class="container" wx:if="{{plan}}">
+
+  <!-- 热身 -->
+  <view class="section">
+    <view class="section-label">🔥 热身</view>
+    <view class="exercise-card" wx:for="{{plan.warmup}}" wx:key="id">
+      <image class="ex-thumb" src="{{item.localGif || item.gifUrl}}" mode="aspectFit" binderror="onGifError"></image>
+      <view class="ex-info">
+        <view class="ex-name">{{item.name}}</view>
+        <view class="ex-tags">
+          <text class="tag tag-sets" wx:if="{{item.sets > 1}}">{{item.sets}} 组</text>
+          <text class="tag tag-sets" wx:else>1 组 × {{item.durationPerSet}} 秒</text>
+          <text class="tag tag-target" wx:if="{{item.target_zh}}">{{item.target_zh}}</text>
+          <text class="tag tag-equipment" wx:if="{{item.equipment_zh}}">{{item.equipment_zh}}</text>
+        </view>
+      </view>
+      <view class="replace-btn" bindtap="replaceExercise" data-section="{{0}}" data-index="{{index}}">↻</view>
+    </view>
+  </view>
+
+  <!-- 正式训练 -->
+  <view class="section">
+    <view class="section-label">💪 正式训练</view>
+    <view class="exercise-card" wx:for="{{plan.main}}" wx:key="id">
+      <image class="ex-thumb" src="{{item.localGif || item.gifUrl}}" mode="aspectFit" binderror="onGifError"></image>
+      <view class="ex-info">
+        <view class="ex-name">{{item.name}}</view>
+        <view class="ex-tags">
+          <text class="tag tag-sets" wx:if="{{item.sets > 1}}">{{item.sets}} 组</text>
+          <text class="tag tag-sets" wx:else>1 组 × {{item.durationPerSet}} 秒</text>
+          <text class="tag tag-target" wx:if="{{item.target_zh}}">{{item.target_zh}}</text>
+          <text class="tag tag-equipment" wx:if="{{item.equipment_zh}}">{{item.equipment_zh}}</text>
+        </view>
+      </view>
+      <view class="replace-btn" bindtap="replaceExercise" data-section="{{1}}" data-index="{{index}}">↻</view>
+    </view>
+  </view>
+
+  <!-- 拉伸 -->
+  <view class="section">
+    <view class="section-label">🧘 拉伸</view>
+    <view class="exercise-card" wx:for="{{plan.cooldown}}" wx:key="id">
+      <image class="ex-thumb" src="{{item.localGif || item.gifUrl}}" mode="aspectFit" binderror="onGifError"></image>
+      <view class="ex-info">
+        <view class="ex-name">{{item.name}}</view>
+        <view class="ex-tags">
+          <text class="tag tag-sets" wx:if="{{item.sets > 1}}">{{item.sets}} 组</text>
+          <text class="tag tag-sets" wx:else>1 组 × {{item.durationPerSet}} 秒</text>
+          <text class="tag tag-target" wx:if="{{item.target_zh}}">{{item.target_zh}}</text>
+          <text class="tag tag-equipment" wx:if="{{item.equipment_zh}}">{{item.equipment_zh}}</text>
+        </view>
+      </view>
+      <view class="replace-btn" bindtap="replaceExercise" data-section="{{2}}" data-index="{{index}}">↻</view>
+    </view>
+  </view>
+
+  <!-- 汇总卡片 -->
+  <view class="summary-card">
+    <view class="summary-label">预计时长</view>
+    <view class="summary-duration">{{durationText}}</view>
+    <view class="summary-sub">共 {{totalExercises}} 个动作</view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="btn-start" bindtap="startTraining">开始训练</view>
+  <view class="btn-save" bindtap="saveOnly">保存但不练</view>
+
+  <view class="bottom-safe"></view>
+</view>
+
+<!-- 生成失败空状态 -->
+<view wx:else class="empty-state">
+  <view class="empty-icon">📋</view>
+  <view class="empty-text">计划生成失败，请返回重试</view>
+</view>
