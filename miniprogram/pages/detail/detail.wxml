@@ -1,0 +1,69 @@
+<!--pages/detail/detail.wxml-->
+<view class="container" wx:if="{{exercise}}">
+  <!-- GIF 大图展示 -->
+  <view class="gif-container card">
+    <image class="gif-large" src="{{exercise.localGif || exercise.gifUrl}}" mode="aspectFit" binderror="onGifError"></image>
+  </view>
+
+  <!-- 动作名称 -->
+  <view class="name-section">
+    <text class="exercise-title">{{exercise.name}}</text>
+  </view>
+
+  <!-- 标签 -->
+  <view class="tags-section">
+    <text class="tag tag-target" wx:if="{{exercise.target_zh}}">{{exercise.target_zh}}</text>
+    <text class="tag tag-equipment" wx:if="{{exercise.equipment_zh}}">{{exercise.equipment_zh}}</text>
+    <text class="tag tag-muscle" wx:if="{{exercise.muscle_group_zh}}">{{exercise.muscle_group_zh}}</text>
+  </view>
+
+  <!-- 次要肌肉 -->
+  <view class="secondary-section" wx:if="{{secondaryMusclesText.length > 0}}">
+    <view class="section-title">
+      <text>{{lang === 'zh' ? '次要肌肉' : 'Secondary Muscles'}}</text>
+    </view>
+    <view class="tags-section">
+      <text class="tag tag-muscle" wx:for="{{secondaryMusclesText}}" wx:key="*this" wx:for-item="muscle">{{muscle}}</text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <view class="action-btn {{isFav ? 'fav-active' : ''}}" bindtap="toggleFavorite">
+      <text class="action-icon">{{isFav ? '❤️' : '🤍'}}</text>
+      <text class="action-text">{{isFav ? (lang === 'zh' ? '已收藏' : 'Saved') : (lang === 'zh' ? '收藏' : 'Save')}}</text>
+    </view>
+    <view class="action-btn add-btn" bindtap="addToQueue">
+      <text class="action-icon">➕</text>
+      <text class="action-text">{{lang === 'zh' ? '加入训练' : 'Add to Queue'}}</text>
+    </view>
+  </view>
+
+  <!-- 动作要领（步骤） -->
+  <view class="instructions-section" wx:if="{{instructionSteps.length > 0}}">
+    <view class="section-title">
+      <text>{{lang === 'zh' ? '动作要领' : 'Instructions'}}</text>
+    </view>
+    <view class="instruction-list">
+      <view class="instruction-item" wx:for="{{instructionSteps}}" wx:key="index">
+        <view class="step-num">{{index + 1}}</view>
+        <view class="step-text">{{item}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 详细说明 -->
+  <view class="detail-section" wx:if="{{fullInstruction}}">
+    <view class="divider"></view>
+    <view class="section-title">
+      <text>{{lang === 'zh' ? '详细说明' : 'Details'}}</text>
+    </view>
+    <view class="detail-text">{{fullInstruction}}</view>
+  </view>
+
+  <view style="height: 60rpx;"></view>
+</view>
+
+<view wx:else class="empty-state">
+  <text class="empty-text">{{lang === 'zh' ? '加载中...' : 'Loading...'}}</text>
+</view>

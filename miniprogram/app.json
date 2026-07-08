@@ -1,0 +1,40 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/category/category",
+    "pages/detail/detail",
+    "pages/workout/workout",
+    "pages/my/my"
+  ],
+  "subPackages": [
+    {"root": "pkg-waist", "name": "pkg-waist", "pages": ["index/index"]},
+    {"root": "pkg-upper-arms", "name": "pkg-upper-arms", "pages": ["index/index"]},
+    {"root": "pkg-upper-legs", "name": "pkg-upper-legs", "pages": ["index/index"]},
+    {"root": "pkg-back", "name": "pkg-back", "pages": ["index/index"]},
+    {"root": "pkg-chest", "name": "pkg-chest", "pages": ["index/index"]},
+    {"root": "pkg-shoulders", "name": "pkg-shoulders", "pages": ["index/index"]},
+    {"root": "pkg-lower-legs", "name": "pkg-lower-legs", "pages": ["index/index"]},
+    {"root": "pkg-lower-arms", "name": "pkg-lower-arms", "pages": ["index/index"]},
+    {"root": "pkg-cardio", "name": "pkg-cardio", "pages": ["index/index"]},
+    {"root": "pkg-neck", "name": "pkg-neck", "pages": ["index/index"]}
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#1a1a2e",
+    "navigationBarTitleText": "健身教练",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0f0f1a",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8888aa",
+    "selectedColor": "#00d4aa",
+    "backgroundColor": "#1a1a2e",
+    "borderStyle": "black",
+    "list": [
+      {"pagePath": "pages/index/index", "text": "首页"},
+      {"pagePath": "pages/workout/workout", "text": "训练"},
+      {"pagePath": "pages/my/my", "text": "我的"}
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

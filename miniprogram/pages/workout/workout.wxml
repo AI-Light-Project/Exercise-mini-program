@@ -1,0 +1,120 @@
+<!--pages/workout/workout.wxml-->
+<view class="container">
+  <!-- 队列模式 -->
+  <block wx:if="{{currentMode === 'queue' && !isTraining}}">
+    <view class="section-title">
+      <text>{{lang === 'zh' ? '训练队列' : 'Workout Queue'}}</text>
+      <text class="more" wx:if="{{queue.length > 0}}" bindtap="clearQueue">{{lang === 'zh' ? '清空' : 'Clear'}}</text>
+    </view>
+
+    <view wx:if="{{queue.length > 0}}">
+      <view class="queue-list">
+        <view class="queue-item card card-hover" wx:for="{{queue}}" wx:key="id">
+          <view class="queue-index">{{index + 1}}</view>
+          <view class="queue-info flex-1">
+            <view class="queue-name ellipsis">{{item.name}}</view>
+            <view class="queue-tags">
+              <text class="tag tag-target tag-sm" wx:if="{{item.target_zh}}">{{item.target_zh}}</text>
+              <text class="tag tag-equipment tag-sm" wx:if="{{item.equipment_zh}}">{{item.equipment_zh}}</text>
+            </view>
+          </view>
+          <view class="queue-remove" bindtap="removeFromQueue" data-id="{{item.id}}">
+            <text>✕</text>
+          </view>
+        </view>
+      </view>
+      <view class="btn-primary" style="margin-top:40rpx" bindtap="startTraining">{{lang === 'zh' ? '开始训练' : 'Start Workout'}}</view>
+    </view>
+
+    <view wx:else class="empty-state">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">{{lang === 'zh' ? '训练队列为空' : 'Queue is empty'}}</text>
+      <text class="empty-text" style="margin-top:16rpx">{{lang === 'zh' ? '浏览动作并添加到队列' : 'Browse and add exercises'}}</text>
+    </view>
+
+    <view class="divider"></view>
+    <view class="section-title">
+      <text>{{lang === 'zh' ? '快速训练' : 'Quick Workout'}}</text>
+    </view>
+    <view class="quick-row">
+      <view class="quick-item card card-hover" bindtap="startRandomMode">
+        <text class="quick-item-icon">🎲</text>
+        <text class="quick-item-text">{{lang === 'zh' ? '随机训练' : 'Random'}}</text>
+      </view>
+      <view class="quick-item card card-hover" bindtap="startBodyweightMode">
+        <text class="quick-item-icon">🏋️</text>
+        <text class="quick-item-text">{{lang === 'zh' ? '自重训练' : 'Bodyweight'}}</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 训练中模式 -->
+  <block wx:if="{{isTraining && currentExercise}}">
+    <view class="training-header">
+      <text class="training-progress">{{currentIndex + 1}} / {{trainingList.length}}</text>
+    </view>
+
+    <view class="training-gif card">
+      <image class="training-gif-img" src="{{currentExercise.localGif || currentExercise.gifUrl}}" mode="aspectFit" binderror="onGifError"></image>
+    </view>
+
+    <view class="training-info">
+      <text class="training-name">{{currentExercise.name}}</text>
+      <view class="training-tags">
+        <text class="tag tag-target" wx:if="{{currentExercise.target_zh}}">{{currentExercise.target_zh}}</text>
+        <text class="tag tag-equipment" wx:if="{{currentExercise.equipment_zh}}">{{currentExercise.equipment_zh}}</text>
+      </view>
+    </view>
+
+    <view class="timer-section">
+      <view class="timer-display">
+        <text class="timer-time">{{timerDisplay}}</text>
+      </view>
+      <view class="timer-controls">
+        <view class="timer-btn btn-secondary btn-sm" bindtap="toggleTimer">
+          {{isTimerRunning ? (lang === 'zh' ? '暂停' : 'Pause') : (lang === 'zh' ? '开始' : 'Start')}}
+        </view>
+        <view class="timer-btn btn-secondary btn-sm" bindtap="resetTimer">{{lang === 'zh' ? '重置' : 'Reset'}}</view>
+      </view>
+    </view>
+
+    <view class="sets-section">
+      <view class="section-title">
+        <text>{{lang === 'zh' ? '组数' : 'Sets'}} ({{currentSets}} / {{totalSets}})</text>
+      </view>
+      <view class="sets-row">
+        <view class="set-dot {{currentSets >= index + 1 ? 'done' : ''}}" wx:for="{{[1,2,3,4,5]}}" wx:key="*this" bindtap="markSet" data-set="{{index + 1}}">
+          {{index + 1}}
+        </view>
+      </view>
+    </view>
+
+    <view class="nav-buttons">
+      <view class="nav-btn btn-secondary" bindtap="prevExercise" wx:if="{{currentIndex > 0}}">
+        {{lang === 'zh' ? '上一个' : 'Prev'}}
+      </view>
+      <view class="nav-btn btn-primary" bindtap="nextExercise">
+        {{currentIndex < trainingList.length - 1 ? (lang === 'zh' ? '下一个' : 'Next') : (lang === 'zh' ? '完成训练' : 'Finish')}}
+      </view>
+    </view>
+  </block>
+
+  <!-- 训练完成 -->
+  <block wx:if="{{workoutDone}}">
+    <view class="done-container">
+      <text class="done-icon">🎉</text>
+      <text class="done-title">{{lang === 'zh' ? '训练完成！' : 'Workout Complete!'}}</text>
+      <view class="done-stats">
+        <view class="done-stat">
+          <text class="done-stat-num">{{doneExerciseCount}}</text>
+          <text class="done-stat-label">{{lang === 'zh' ? '个动作' : 'exercises'}}</text>
+        </view>
+        <view class="done-stat">
+          <text class="done-stat-num">{{doneDurationText}}</text>
+          <text class="done-stat-label">{{lang === 'zh' ? '用时' : 'duration'}}</text>
+        </view>
+      </view>
+      <view class="btn-primary" style="margin-top:40rpx" bindtap="backToQueue">{{lang === 'zh' ? '返回' : 'Back'}}</view>
+    </view>
+  </block>
+</view>

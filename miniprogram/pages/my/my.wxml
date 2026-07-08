@@ -1,0 +1,68 @@
+<!--pages/my/my.wxml-->
+<view class="container">
+  <!-- 用户信息 -->
+  <view class="user-section card">
+    <view class="avatar">🏋️</view>
+    <view class="user-info">
+      <text class="user-name">{{lang === 'zh' ? '健身达人' : 'Fitness Pro'}}</text>
+      <text class="user-desc">{{lang === 'zh' ? '坚持运动，遇见更好的自己' : 'Stay fit, be better'}}</text>
+    </view>
+  </view>
+
+  <!-- 数据统计 -->
+  <view class="stats-row">
+    <view class="stat-item card">
+      <text class="stat-num">{{stats.totalWorkouts}}</text>
+      <text class="stat-label">{{lang === 'zh' ? '总训练次数' : 'Workouts'}}</text>
+    </view>
+    <view class="stat-item card">
+      <text class="stat-num">{{stats.streakDays}}</text>
+      <text class="stat-label">{{lang === 'zh' ? '连续天数' : 'Streak'}}</text>
+    </view>
+    <view class="stat-item card">
+      <text class="stat-num">{{stats.totalExercises}}</text>
+      <text class="stat-label">{{lang === 'zh' ? '总动作数' : 'Exercises'}}</text>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-section">
+    <view class="menu-item card card-hover" bindtap="goFavorites">
+      <view class="menu-left">
+        <text class="menu-icon">❤️</text>
+        <text class="menu-text">{{lang === 'zh' ? '我的收藏' : 'My Favorites'}}</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+
+    <view class="menu-item card card-hover" bindtap="goHistory">
+      <view class="menu-left">
+        <text class="menu-icon">📊</text>
+        <text class="menu-text">{{lang === 'zh' ? '训练记录' : 'Workout History'}}</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+
+    <view class="menu-item card card-hover" bindtap="switchLang">
+      <view class="menu-left">
+        <text class="menu-icon">🌐</text>
+        <text class="menu-text">{{lang === 'zh' ? '切换语言' : 'Switch Language'}}</text>
+      </view>
+      <text class="menu-arrow">{{lang === 'zh' ? '中文' : 'English'}} ›</text>
+    </view>
+
+    <view class="menu-item card card-hover" bindtap="clearData">
+      <view class="menu-left">
+        <text class="menu-icon">🗑️</text>
+        <text class="menu-text menu-text-danger">{{lang === 'zh' ? '清除数据' : 'Clear Data'}}</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 底部说明 -->
+  <view class="footer">
+    <text class="footer-text">{{lang === 'zh' ? '数据来源' : 'Data Source'}}: exercises-dataset (1324 {{lang === 'zh' ? '个健身动作' : 'exercises'}})</text>
+    <text class="footer-sub">{{lang === 'zh' ? 'GIF图片来自 ExerciseDB' : 'GIF images from ExerciseDB'}}</text>
+  </view>
+</view>

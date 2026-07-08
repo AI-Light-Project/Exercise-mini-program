@@ -1,0 +1,85 @@
+<!--pages/category/category.wxml-->
+<view class="container">
+  <!-- 搜索模式 -->
+  <block wx:if="{{mode === 'search'}}">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input
+        placeholder="{{lang === 'zh' ? '输入动作名称、肌肉、器材...' : 'Search by name, muscle, equipment...'}}"
+        placeholder-style="color:#666"
+        value="{{searchText}}"
+        bindinput="onSearchInput"
+        bindconfirm="doSearch"
+        focus="{{searchFocus}}"
+      />
+      <text wx:if="{{searchText}}" class="search-clear" bindtap="clearSearch">✕</text>
+    </view>
+
+    <view wx:if="{{searching}}" class="empty-state">
+      <text class="empty-text">{{lang === 'zh' ? '搜索中...' : 'Searching...'}}</text>
+    </view>
+
+    <view wx:elif="{{searchResults.length > 0}}">
+      <view class="result-header">
+        {{lang === 'zh' ? '找到' : 'Found'}} {{searchResults.length}} {{lang === 'zh' ? '个结果' : 'results'}}
+      </view>
+      <view class="exercise-list">
+        <view class="exercise-item card card-hover" wx:for="{{searchResults}}" wx:key="id" bindtap="goDetail" data-item="{{item}}">
+          <image class="exercise-thumb" src="{{item.localGif || item.gifUrl}}" mode="aspectFit" binderror="onGifError"></image>
+          <view class="exercise-info">
+            <view class="exercise-name ellipsis">{{item.name}}</view>
+            <view class="exercise-tags">
+              <text class="tag tag-target" wx:if="{{item.target_zh}}">{{item.target_zh}}</text>
+              <text class="tag tag-equipment" wx:if="{{item.equipment_zh}}">{{item.equipment_zh}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:elif="{{searched && !searching}}" class="empty-state">
+      <text class="empty-icon">🔍</text>
+      <text class="empty-text">{{lang === 'zh' ? '未找到相关动作' : 'No exercises found'}}</text>
+    </view>
+
+  </block>
+
+  <!-- 分类浏览模式 -->
+  <block wx:else>
+    <!-- 分类标题 -->
+    <view class="category-header">
+      <view class="cat-title-icon">{{categoryConfig.icon}}</view>
+      <view class="cat-title-text">
+        <text class="cat-title-name">{{lang === 'zh' ? categoryConfig.category_zh : categoryConfig.name}}</text>
+        <text class="cat-title-count">{{exercises.length}} {{lang === 'zh' ? '个动作' : 'exercises'}}</text>
+      </view>
+    </view>
+
+    <!-- 器材筛选 -->
+    <scroll-view class="filter-scroll scroll-h" scroll-x wx:if="{{equipmentList.length > 0}}">
+      <view class="filter-chip {{selectedEquipment === item ? 'active' : ''}}" wx:for="{{equipmentList}}" wx:key="*this" bindtap="filterByEquipment" data-eq="{{item}}">
+        {{item === '' ? (lang === 'zh' ? '全部' : 'All') : (lang === 'zh' ? item : item)}}
+      </view>
+    </scroll-view>
+
+    <!-- 动作列表 -->
+    <view class="exercise-list">
+      <view class="exercise-item card card-hover" wx:for="{{filteredExercises}}" wx:key="id" bindtap="goDetail" data-item="{{item}}">
+        <image class="exercise-thumb" src="{{item.localGif || item.gifUrl}}" mode="aspectFit" binderror="onGifError"></image>
+        <view class="exercise-info">
+          <view class="exercise-name ellipsis">{{item.name}}</view>
+          <view class="exercise-tags">
+            <text class="tag tag-target" wx:if="{{item.target_zh}}">{{item.target_zh}}</text>
+            <text class="tag tag-equipment" wx:if="{{item.equipment_zh}}">{{item.equipment_zh}}</text>
+            <text class="tag tag-bodypart" wx:if="{{item.category}}">{{item.category}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{filteredExercises.length === 0}}" class="empty-state">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">{{lang === 'zh' ? '暂无动作数据' : 'No exercises'}}</text>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,63 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 顶部问候区 -->
+  <view class="header">
+    <view class="greeting">
+      <view class="greeting-text">{{greeting}}</view>
+      <view class="date-text">{{dateStr}}</view>
+    </view>
+    <view class="lang-btn" bindtap="switchLang">
+      <text>{{lang === 'zh' ? 'EN' : '中'}}</text>
+    </view>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-box" bindtap="goSearch">
+    <text class="search-icon">🔍</text>
+    <text class="search-placeholder" style="color:#666">{{lang === 'zh' ? '搜索健身动作...' : 'Search exercises...'}}</text>
+  </view>
+
+  <!-- 今日推荐 -->
+  <view class="section-title">
+    <text>{{lang === 'zh' ? '今日推荐' : 'Today\'s Picks'}}</text>
+    <text class="more" bindtap="refreshPicks">{{lang === 'zh' ? '换一批' : 'Refresh'}}</text>
+  </view>
+  <scroll-view class="scroll-h" scroll-x style="margin-bottom:40rpx">
+    <view class="scroll-item" wx:for="{{todayPicks}}" wx:key="id" bindtap="goDetail" data-item="{{item}}">
+      <view class="pick-card card">
+        <image class="pick-gif" src="{{item.localGif || item.gifUrl}}" mode="aspectFit" binderror="onGifError"></image>
+        <view class="pick-name ellipsis">{{lang === 'zh' ? (item.name_zh || item.name) : item.name}}</view>
+        <view class="pick-target tag tag-target">{{item.target_zh || item.target}}</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 按部位训练 -->
+  <view class="section-title">
+    <text>{{lang === 'zh' ? '按部位训练' : 'By Body Part'}}</text>
+  </view>
+  <view class="grid-2" style="margin-bottom:40rpx">
+    <view class="category-card card card-hover" wx:for="{{categoryList}}" wx:key="key" bindtap="goCategory" data-key="{{item.key}}">
+      <view class="cat-icon">{{item.icon}}</view>
+      <view class="cat-name">{{item.category_zh}}</view>
+      <view class="cat-count">{{item.count}} {{lang === 'zh' ? '个动作' : 'exercises'}}</view>
+    </view>
+  </view>
+
+  <!-- 快速开始 -->
+  <view class="section-title">
+    <text>{{lang === 'zh' ? '快速开始' : 'Quick Start'}}</text>
+  </view>
+  <view class="quick-actions">
+    <view class="quick-btn card card-hover" bindtap="startRandomWorkout">
+      <view class="quick-icon">🎲</view>
+      <view class="quick-name">{{lang === 'zh' ? '随机训练' : 'Random Workout'}}</view>
+      <view class="quick-desc">{{lang === 'zh' ? '随机选择动作，即刻开始' : 'Random exercises, start now'}}</view>
+    </view>
+    <view class="quick-btn card card-hover" bindtap="startBodyweightWorkout">
+      <view class="quick-icon">🏋️</view>
+      <view class="quick-name">{{lang === 'zh' ? '自重训练' : 'Bodyweight'}}</view>
+      <view class="quick-desc">{{lang === 'zh' ? '无需器材，随时随地' : 'No equipment needed'}}</view>
+    </view>
+  </view>
+</view>
