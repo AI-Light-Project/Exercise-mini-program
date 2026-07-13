@@ -1,0 +1,34 @@
+/* GoFit Design System — CSS Custom Properties */
+:root {
+  --c-bg: #0A0A0F;
+  --c-surface: #141420;
+  --c-ink: #E8E8F0;
+  --c-accent: #00D4AA;
+  --c-muted: #6B6B80;
+
+  /* Derived */
+  --c-surface-hover: #1A1A2E;
+  --c-danger: #FF4757;
+
+  /* Typography */
+  --font-display: 'BebasNeue', 'PingFang SC', 'Helvetica Neue', sans-serif;
+  --font-body: 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+
+  /* Spacing */
+  --sp-xs: 8rpx;
+  --sp-sm: 16rpx;
+  --sp-md: 24rpx;
+  --sp-lg: 32rpx;
+  --sp-xl: 48rpx;
+  --sp-2xl: 64rpx;
+
+  /* Radius */
+  --r-sm: 8rpx;
+  --r-md: 16rpx;
+  --r-lg: 24rpx;
+  --r-xl: 32rpx;
+
+  /* Functional shadow — only for floating buttons and modals */
+  --shadow-float: 0 4rpx 24rpx rgba(0, 0, 0, 0.4);
+  --shadow-modal: 0 8rpx 48rpx rgba(0, 0, 0, 0.6);
+}

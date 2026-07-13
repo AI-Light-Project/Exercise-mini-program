@@ -1,0 +1,33 @@
+/* GoFit SCSS Mixins */
+@mixin display-title {
+  font-family: $font-display;
+  letter-spacing: 0.12em;
+  color: $c-ink;
+}
+
+@mixin body-text {
+  font-family: $font-body;
+  color: $c-ink;
+}
+
+@mixin surface-card {
+  background: $c-surface;
+  border-radius: $r-lg;
+  padding: $sp-lg;
+}
+
+@mixin accent-text {
+  color: $c-accent;
+  font-weight: 600;
+}
+
+@mixin diagonal-line {
+  &::before {
+    content: '';
+    position: absolute;
+    width: 48rpx;
+    height: 4rpx;
+    background: $c-accent;
+    transform: rotate(-3deg);
+  }
+}
